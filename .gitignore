@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# ML models (large binary files)
+gigcredit/backend/app/ml_models/saved/*.pkl
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Environment
+.env
+*.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Firebase credentials
+*.json
+!gigcredit/backend/app/ml_models/saved/*.json
+!gigcredit/frontend/package.json
+!gigcredit/backend/.env.example
+
+# Vite cache
+.vite/
+
+# Build outputs
+gigcredit/frontend/dist/

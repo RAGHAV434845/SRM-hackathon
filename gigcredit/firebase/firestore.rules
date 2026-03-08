@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      allow create: if true;
+      allow update: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Financial profiles
+    match /financialProfiles/{profileId} {
+      allow read, write: if request.auth != null && (resource.data.user_id == request.auth.uid || isAdmin() || isBank());
+    }
+
+    // Loan applications
+    match /loanApplications/{appId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && (isBank() || isAdmin());
+    }
+
+    // Loans
+    match /loans/{loanId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && (isBank() || isAdmin());
+      allow update: if request.auth != null;
+    }
+
+    // EMI Payments
+    match /emiPayments/{paymentId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+    }
+
+    // Loan Products
+    match /loanProducts/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Credit History
+    match /creditHistory/{historyId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && (isBank() || isAdmin());
+    }
+
+    // Trust Scores
+    match /trustScores/{scoreId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+
+    // Risk Flags
+    match /riskFlags/{flagId} {
+      allow read: if request.auth != null && (isBank() || isAdmin());
+      allow create: if request.auth != null && (isBank() || isAdmin());
+    }
+
+    // Banks
+    match /banks/{bankId} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+
+    // Notifications
+    match /notifications/{notifId} {
+      allow read: if request.auth != null && resource.data.user_id == request.auth.uid;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && resource.data.user_id == request.auth.uid;
+    }
+
+    function isAdmin() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isBank() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'bank';
+    }
+  }
+}

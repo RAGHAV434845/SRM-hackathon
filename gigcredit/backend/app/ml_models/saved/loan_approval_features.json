@@ -1,0 +1,36 @@
+{
+  "features": [
+    "ApplicantIncome",
+    "CoapplicantIncome",
+    "LoanAmount",
+    "Loan_Amount_Term",
+    "Credit_History",
+    "Gender_enc",
+    "Married_enc",
+    "Education_enc",
+    "Self_Employed_enc",
+    "Property_Area_enc",
+    "Dependents_enc",
+    "TotalIncome",
+    "IncomeToLoan",
+    "EMI",
+    "BalanceIncome"
+  ],
+  "importance": {
+    "Credit_History": 0.24264962147619204,
+    "IncomeToLoan": 0.10433810150068665,
+    "ApplicantIncome": 0.09957020869814982,
+    "EMI": 0.09372640371424044,
+    "BalanceIncome": 0.09051020667721868,
+    "LoanAmount": 0.08892524489076413,
+    "TotalIncome": 0.08745217257271126,
+    "CoapplicantIncome": 0.059234651452015744,
+    "Property_Area_enc": 0.031342936180633794,
+    "Dependents_enc": 0.027537930258149296,
+    "Loan_Amount_Term": 0.02257844113131847,
+    "Married_enc": 0.014838131427565245,
+    "Education_enc": 0.014244473704732944,
+    "Self_Employed_enc": 0.012547565124449551,
+    "Gender_enc": 0.010503911191171798
+  }
+}

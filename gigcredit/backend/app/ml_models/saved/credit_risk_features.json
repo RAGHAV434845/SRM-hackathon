@@ -1,0 +1,34 @@
+{
+  "features": [
+    "person_age",
+    "person_income",
+    "person_emp_length",
+    "loan_amnt",
+    "loan_int_rate",
+    "loan_percent_income",
+    "cb_person_cred_hist_length",
+    "home_ownership_enc",
+    "loan_intent_enc",
+    "loan_grade_enc",
+    "default_on_file_enc",
+    "income_to_age",
+    "loan_to_income",
+    "credit_age_ratio"
+  ],
+  "importance": {
+    "loan_to_income": 0.267087239721173,
+    "loan_grade_enc": 0.21168908548019424,
+    "home_ownership_enc": 0.17100435397957958,
+    "person_income": 0.1112166129330414,
+    "loan_intent_enc": 0.09964988598808858,
+    "person_emp_length": 0.03562072521873834,
+    "loan_int_rate": 0.02956835072241751,
+    "loan_percent_income": 0.018403319799414765,
+    "person_age": 0.01661736362381326,
+    "income_to_age": 0.016607702306371562,
+    "credit_age_ratio": 0.010349742101682203,
+    "loan_amnt": 0.008483757040247824,
+    "cb_person_cred_hist_length": 0.0025644815136709833,
+    "default_on_file_enc": 0.0011373795715667982
+  }
+}
